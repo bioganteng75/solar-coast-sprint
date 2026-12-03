@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Coast Sprint — a 3-lap top-down racer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- HUD: lap, speed, times, position, minimap — kept off the road. -->
+<div id="hud" class="hidden-until-race">
+  <div id="hud-left">
+    <div id="hud-lap" class="pill">LAP –/3</div>
+    <div id="hud-pos" class="pill">P1/4</div>
+  </div>
+  <div id="hud-right">
+    <div id="hud-speed" class="pill big">0 km/h</div>
+    <div id="hud-time" class="pill">00:00.000</div>
+    <div id="hud-best" class="pill">BEST --:--.---</div>
+  </div>
+  <canvas id="minimap" width="220" height="150"></canvas>
+  <div id="hud-msg" class="hidden"></div>
+  <div id="hud-count" class="hidden">3</div>
+  <div id="hud-wrongway" class="hidden">⚠ WRONG WAY — TURN AROUND</div>
+</div>
+
+<!-- Title screen -->
+<div id="title-screen" class="overlay">
+  <div class="panel">
+    <h1>☀️ SOLAR COAST<br>SPRINT</h1>
+    <p class="tag">Three laps around the coast. Brake early, drift the hairpin,<br>beat Mira, Diego &amp; Sana to the checkered flag.</p>
+    <div id="car-pick"></div>
+    <button id="start-btn" class="big-btn">▶ START RACE</button>
+    <p class="controls">↑ / W accelerate &nbsp;·&nbsp; ↓ / S brake &amp; reverse &nbsp;·&nbsp; ← → steer<br>
+    SPACE brake &nbsp;·&nbsp; R restart &nbsp;·&nbsp; P pause &nbsp;·&nbsp; M mute &nbsp;·&nbsp; ENTER start</p>
+    <p class="fine">3 laps · checkpoints stop corner-cutting · off-track slows you down · walls scrape</p>
+  </div>
+</div>
+
+<!-- Results screen -->
+<div id="results-screen" class="overlay hidden">
+  <div class="panel">
+    <h1 id="results-title">🏁 RACE COMPLETE</h1>
+    <table id="results-table">
+      <thead><tr><th>#</th><th>Driver</th><th>Total time</th><th>Best lap</th></tr></thead>
+      <tbody id="results-body"></tbody>
+    </table>
+    <button id="again-btn" class="big-btn">↻ RACE AGAIN</button>
+    <button id="title-btn" class="ghost-btn">Back to title</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
